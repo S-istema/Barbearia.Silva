@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#c8a656">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Barbearia Silva">
+    <link rel="manifest" href="manifest.json">
+    <title>Barbearia Silva</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="splash">
+    <div class="splash-inner">
+        <div class="splash-icon">
+            <svg class="scissors-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#c8a656" stroke-width="2" stroke-dasharray="283" stroke-dashoffset="283" class="circle-anim"/>
+                <text x="50" y="65" text-anchor="middle" font-size="40">✂</text>
+            </svg>
+        </div>
+        <h1 class="splash-title">BARBEARIA<br><span>SILVA</span></h1>
+        <div class="splash-dots"><span></span><span></span><span></span></div>
+    </div>
+</div>
+
+<!-- OFFLINE -->
+<div id="offlineBanner" class="offline-banner" style="display:none">
+    <i class="fas fa-wifi-slash"></i> Sem conexão — usando dados locais
+</div>
+
+<!-- APP -->
+<div id="app" class="app" style="display:none">
+
+    <!-- ══════ HOME ══════ -->
+    <div id="screen-home" class="screen active">
+        <div class="home-scroll">
+            <div class="home-top">
+                <div class="home-brand">
+                    <div class="brand-icon"><i class="fas fa-cut"></i></div>
+                    <div>
+                        <h1>Barbearia Silva</h1>
+                        <div id="openBadge" class="open-badge"></div>
+                    </div>
+                </div>
+                <button class="notif-btn" onclick="goAdmin()"><i class="fas fa-user-shield"></i></button>
+            </div>
+
+            <div class="home-banner">
+                <div class="banner-left">
+                    <p class="banner-eyebrow">✂️ Bem-vindo!</p>
+                    <h2>Agende seu<br><span>corte perfeito</span></h2>
+                    <button class="btn-agendar" onclick="goBooking()">Agendar agora <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="banner-right">
+                    <div class="barber-pole"><div class="pole-stripe"></div><div class="pole-stripe"></div><div class="pole-stripe"></div></div>
+                </div>
+            </div>
+
+            <div class="quick-stats">
+                <div class="qs-item"><span id="qsToday" class="qs-num">0</span><span class="qs-lbl">Hoje</span></div>
+                <div class="qs-divider"></div>
+                <div class="qs-item"><span class="qs-num">14+</span><span class="qs-lbl">Anos</span></div>
+                <div class="qs-divider"></div>
+                <div class="qs-item"><span class="qs-num">5K+</span><span class="qs-lbl">Clientes</span></div>
+            </div>
+
+            <div class="section-label">
+                <span>Serviços em destaque</span>
+                <button onclick="goBooking()">Ver todos <i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="featured-services" id="featuredServices"></div>
+
+            <div class="section-label"><span>O que você precisa?</span></div>
+            <div class="action-grid">
+                <button class="ag-item" onclick="goBooking()"><div class="ag-icon gold"><i class="fas fa-calendar-check"></i></div><span>Agendar</span></button>
+                <button class="ag-item" onclick="showScreen('screen-meu')"><div class="ag-icon blue"><i class="fas fa-ticket-alt"></i></div><span>Meu horário</span></button>
+                <button class="ag-item" onclick="showScreen('screen-horarios')"><div class="ag-icon purple"><i class="fas fa-clock"></i></div><span>Horários</span></button>
+                <button class="ag-item" onclick="openWhatsApp()"><div class="ag-icon green"><i class="fab fa-whatsapp"></i></div><span>WhatsApp</span></button>
+            </div>
+
+            <div class="next-slot-card" id="nextSlotCard"></div>
+
+            <div class="address-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <div><strong>Rua Exemplo, 123 — Centro</strong><span>Brejinho / RN · (84) 99447-6923</span></div>
+                <button onclick="openMaps()"><i class="fas fa-directions"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════ AGENDAMENTO ══════ -->
+    <div id="screen-booking" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="showScreen('screen-home')"><i class="fas fa-arrow-left"></i></button>
+            <h2>Novo Agendamento</h2>
+            <div class="w40"></div>
+        </div>
+
+        <div class="steps-bar">
+            <div class="step-node active" id="sn1"><div class="sn-circle"><i class="fas fa-cut"></i></div><span>Serviço</span></div>
+            <div class="step-connector" id="sc1"></div>
+            <div class="step-node" id="sn2"><div class="sn-circle"><i class="fas fa-calendar"></i></div><span>Data</span></div>
+            <div class="step-connector" id="sc2"></div>
+            <div class="step-node" id="sn3"><div class="sn-circle"><i class="fas fa-clock"></i></div><span>Hora</span></div>
+            <div class="step-connector" id="sc3"></div>
+            <div class="step-node" id="sn4"><div class="sn-circle"><i class="fas fa-user"></i></div><span>Dados</span></div>
+        </div>
+
+        <div class="step-content" id="stepContent">
+            <!-- STEP 1 -->
+            <div id="step1" class="step-page active">
+                <div class="step-hint"><i class="fas fa-hand-pointer"></i> Toque para selecionar</div>
+                <div class="srv-grid" id="srvGrid"></div>
+            </div>
+            <!-- STEP 2 -->
+            <div id="step2" class="step-page">
+                <div class="calendar-box">
+                    <div class="cal-nav-bar">
+                        <button id="btnPrevM" class="cal-arrow"><i class="fas fa-chevron-left"></i></button>
+                        <div class="cal-month-year" id="calMY"></div>
+                        <button id="btnNextM" class="cal-arrow"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="cal-wd"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+                    <div class="cal-grid" id="calGrid"></div>
+                </div>
+                <div class="legend-row">
+                    <div class="leg"><div class="leg-dot open"></div>Disponível</div>
+                    <div class="leg"><div class="leg-dot busy"></div>Poucos</div>
+                    <div class="leg"><div class="leg-dot full"></div>Lotado</div>
+                    <div class="leg"><div class="leg-dot closed"></div>Fechado</div>
+                </div>
+            </div>
+            <!-- STEP 3 -->
+            <div id="step3" class="step-page">
+                <div class="date-banner" id="dateBanner"></div>
+                <div class="period-tabs">
+                    <button class="period-tab active" data-period="manha" onclick="filterPeriod('manha',this)"><i class="fas fa-sun"></i> Manhã</button>
+                    <button class="period-tab" data-period="tarde" onclick="filterPeriod('tarde',this)"><i class="fas fa-cloud-sun"></i> Tarde</button>
+                    <button class="period-tab" data-period="todos" onclick="filterPeriod('todos',this)"><i class="fas fa-list"></i> Todos</button>
+                </div>
+                <div class="slots-wrap" id="slotsWrap"></div>
+            </div>
+            <!-- STEP 4 -->
+            <div id="step4" class="step-page">
+                <div class="fields-wrap">
+                    <div class="fld"><label><i class="fas fa-user"></i> Nome completo *</label><input type="text" id="fName" placeholder="Seu nome completo" autocomplete="name"></div>
+                    <div class="fld"><label><i class="fab fa-whatsapp"></i> WhatsApp *</label><input type="tel" id="fPhone" placeholder="(00) 00000-0000" maxlength="15" inputmode="numeric"></div>
+                    <div class="fld"><label><i class="fas fa-comment-alt"></i> Observação</label><textarea id="fNotes" rows="2" placeholder="Ex: quero degradê alto..."></textarea></div>
+                    <div class="resumo-card">
+                        <div class="resumo-title"><i class="fas fa-receipt"></i> Resumo</div>
+                        <div class="resumo-row"><span>Serviço</span><strong id="rSrv">—</strong></div>
+                        <div class="resumo-row"><span>Valor</span><strong id="rPrice" class="gold-text">—</strong></div>
+                        <div class="resumo-row"><span>Data</span><strong id="rDate">—</strong></div>
+                        <div class="resumo-row"><span>Horário</span><strong id="rTime">—</strong></div>
+                        <div class="resumo-row"><span>Duração</span><strong id="rDuration">—</strong></div>
+                    </div>
+                    <div class="terms-check">
+                        <input type="checkbox" id="chkTerms">
+                        <label for="chkTerms">Confirmo que os dados estão corretos e estarei presente no horário.</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-nav">
+            <button id="bPrev" class="sn-btn secondary" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <button id="bNext" class="sn-btn primary" onclick="nextStep()">Próximo <i class="fas fa-arrow-right"></i></button>
+            <button id="bConfirm" class="sn-btn success" onclick="confirmBooking()" style="display:none"><i class="fas fa-check"></i> Confirmar</button>
+        </div>
+    </div>
+
+    <!-- ══════ MEU AGENDAMENTO ══════ -->
+    <div id="screen-meu" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="showScreen('screen-home')"><i class="fas fa-arrow-left"></i></button>
+            <h2>Meus Agendamentos</h2>
+            <div class="w40"></div>
+        </div>
+        <div class="meu-body">
+            <div class="search-card">
+                <p>Digite seu WhatsApp para ver seus agendamentos:</p>
+                <div class="search-row">
+                    <div class="search-input-wrap">
+                        <i class="fab fa-whatsapp"></i>
+                        <input type="tel" id="searchFone" placeholder="(00) 00000-0000" maxlength="15" inputmode="numeric">
+                    </div>
+                    <button class="search-btn" onclick="doSearch()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div id="searchOut"></div>
+        </div>
+    </div>
+
+    <!-- ══════ HORÁRIOS ══════ -->
+    <div id="screen-horarios" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="showScreen('screen-home')"><i class="fas fa-arrow-left"></i></button>
+            <h2>Horários de Atendimento</h2>
+            <div class="w40"></div>
+        </div>
+        <div class="horarios-body">
+            <div id="nowCard" class="now-card"></div>
+            <div class="hours-card">
+                <div class="hc-row closed"><span>Domingo</span><span class="hc-time red">Fechado</span></div>
+                <div class="hc-row"><span>Segunda</span><span class="hc-time">08:00–12:00 / 14:00–18:00</span></div>
+                <div class="hc-row"><span>Terça</span><span class="hc-time">08:00–12:00 / 14:00–18:00</span></div>
+                <div class="hc-row"><span>Quarta</span><span class="hc-time">08:00–12:00 / 14:00–18:00</span></div>
+                <div class="hc-row"><span>Quinta</span><span class="hc-time">08:00–12:00 / 14:00–18:00</span></div>
+                <div class="hc-row"><span>Sexta</span><span class="hc-time">08:00–12:00 / 14:00–18:00</span></div>
+                <div class="hc-row sat"><span>Sábado</span><span class="hc-time amber">08:00–17:00</span></div>
+            </div>
+            <button class="btn-block gold mt8" onclick="goBooking()"><i class="fas fa-calendar-check"></i> Agendar agora</button>
+        </div>
+    </div>
+
+    <!-- ══════ ADMIN LOGIN ══════ -->
+    <div id="screen-admin-login" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="showScreen('screen-home')"><i class="fas fa-arrow-left"></i></button>
+            <h2>Área Restrita</h2>
+            <div class="w40"></div>
+        </div>
+        <div class="login-body">
+            <div class="login-icon"><i class="fas fa-user-shield"></i></div>
+            <h3>Painel do Barbeiro</h3>
+            <p>Acesso exclusivo para funcionários</p>
+            <div class="login-form">
+                <div class="fld"><label><i class="fas fa-user"></i> Usuário</label><input type="text" id="lUser" placeholder="usuário" autocomplete="off"></div>
+                <div class="fld"><label><i class="fas fa-lock"></i> Senha</label>
+                    <div class="pass-wrap"><input type="password" id="lPass" placeholder="••••••"><button type="button" onclick="togglePass()"><i class="fas fa-eye" id="eyeIcon"></i></button></div>
+                </div>
+                <button class="btn-block gold" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════ ADMIN PAINEL ══════ -->
+    <div id="screen-admin" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i></button>
+            <h2>Agenda do Dia</h2>
+            <button class="icon-btn" onclick="doRefresh()" id="refreshBtn"><i class="fas fa-sync-alt"></i></button>
+        </div>
+        <div class="admin-scroll">
+            <div class="today-header">
+                <div class="today-date-box">
+                    <span class="today-dow" id="aDow"></span>
+                    <span class="today-full" id="aDateFull"></span>
+                </div>
+                <div id="aOpenNow" class="admin-open-pill"></div>
+            </div>
+
+            <div class="day-stats">
+                <div class="ds-item"><div class="ds-icon pending"><i class="fas fa-hourglass-half"></i></div><div><span id="dsAguardando" class="ds-num">0</span><small>Aguardando</small></div></div>
+                <div class="ds-item"><div class="ds-icon done"><i class="fas fa-check-circle"></i></div><div><span id="dsAtendidos" class="ds-num">0</span><small>Atendidos</small></div></div>
+                <div class="ds-item"><div class="ds-icon cash"><i class="fas fa-dollar-sign"></i></div><div><span id="dsFatHoje" class="ds-num">R$0</span><small>Hoje</small></div></div>
+            </div>
+
+            <div class="fat-section">
+                <div class="fat-title"><i class="fas fa-chart-line"></i> Faturamento</div>
+                <div class="fat-grid">
+                    <div class="fat-item"><small>Hoje</small><span id="fatDia" class="fat-value green">R$0</span><span id="fatDiaQtd" class="fat-sub">0 atendimentos</span></div>
+                    <div class="fat-item"><small>Semana</small><span id="fatSemana" class="fat-value blue">R$0</span><span id="fatSemanaQtd" class="fat-sub">0 atendimentos</span></div>
+                    <div class="fat-item"><small>Mês</small><span id="fatMes" class="fat-value gold">R$0</span><span id="fatMesQtd" class="fat-sub">0 atendimentos</span></div>
+                </div>
+                <div class="fat-divider"></div>
+                <div class="fat-total-row">
+                    <span class="fat-total-label">Total geral acumulado</span>
+                    <span id="fatTotal" class="fat-total-value">R$0</span>
+                </div>
+            </div>
+
+            <div id="nextClientCard" class="next-client-card" style="display:none"></div>
+
+            <div class="admin-section-title"><i class="fas fa-list-ol"></i> Fila de atendimento <span id="filaCount"></span></div>
+            <div id="filaList" class="fila-list"></div>
+
+            <div class="history-access">
+                <button class="btn-block outline" onclick="showScreen('screen-historico')"><i class="fas fa-history"></i> Ver Histórico Completo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════ ADMIN HISTÓRICO ══════ -->
+    <div id="screen-historico" class="screen">
+        <div class="top-bar">
+            <button class="btn-back" onclick="showScreen('screen-admin')"><i class="fas fa-arrow-left"></i></button>
+            <h2>Histórico</h2>
+            <div class="w40"></div>
+        </div>
+        <div class="hist-scroll">
+            <div class="hist-stats">
+                <div class="hs-card"><small>Semana</small><span id="hsSemana" class="hs-num">0</span><small class="hs-sub">agendamentos</small></div>
+                <div class="hs-card"><small>Mês</small><span id="hsMes" class="hs-num">0</span><small class="hs-sub">agendamentos</small></div>
+                <div class="hs-card"><small>Fat. mês</small><span id="hsFat" class="hs-num gold-text">R$0</span><small class="hs-sub">concluídos</small></div>
+                <div class="hs-card"><small>Total</small><span id="hsTotal" class="hs-num">0</span><small class="hs-sub">registros</small></div>
+            </div>
+            <div class="hist-filters">
+                <div class="hf-row"><div class="hf-field"><label><i class="fas fa-search"></i></label><input type="text" id="hfNome" placeholder="Buscar nome..." oninput="renderHistList()"></div></div>
+                <div class="hf-row">
+                    <div class="hf-field"><label><i class="fas fa-calendar"></i></label><input type="date" id="hfDate" onchange="renderHistList()"></div>
+                    <div class="hf-field"><label><i class="fas fa-filter"></i></label><select id="hfStatus" onchange="renderHistList()"><option value="all">Todos</option><option value="confirmado">Confirmado</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select></div>
+                </div>
+                <button class="hf-clear" onclick="clearHistFilters()"><i class="fas fa-times"></i> Limpar filtros</button>
+            </div>
+            <div id="histList" class="hist-list"></div>
+        </div>
+    </div>
+
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div id="toastWrap" class="toast-wrap"></div>
+
+<!-- MODAL SUCESSO -->
+<div id="modalOk" class="modal-bg" style="display:none">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-ok-icon"><i class="fas fa-check-circle"></i></div>
+        <h3>Agendado! 🎉</h3>
+        <p class="modal-sub">Seu horário foi reservado com sucesso.</p>
+        <div id="modalOkDetail" class="modal-detail-box"></div>
+        <p class="modal-tip"><i class="fas fa-camera"></i> Tire um print para não esquecer!</p>
+        <button class="btn-block gold" onclick="closeOk()"><i class="fas fa-thumbs-up"></i> Perfeito!</button>
+        <button class="btn-block outline mt8" onclick="doShare()"><i class="fas fa-share-alt"></i> Compartilhar</button>
+    </div>
+</div>
+
+<!-- MODAL CANCELAR -->
+<div id="modalCanc" class="modal-bg" style="display:none">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-warn-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <h3>Cancelar agendamento?</h3>
+        <p id="cancDetail" class="modal-sub"></p>
+        <button class="btn-block danger" id="btnDoCanc"><i class="fas fa-times-circle"></i> Sim, cancelar</button>
+        <button class="btn-block outline mt8" onclick="closeCanc()">Manter agendamento</button>
+    </div>
+</div>
+
+<!-- MODAL ADMIN AÇÃO -->
+<div id="modalAdmAction" class="modal-bg" style="display:none">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div id="admActionIcon" class="modal-ok-icon"></div>
+        <h3 id="admActionTitle"></h3>
+        <p id="admActionDesc" class="modal-sub"></p>
+        <button class="btn-block gold" id="btnAdmConfirm"><i class="fas fa-check"></i> Confirmar</button>
+        <button class="btn-block outline mt8" onclick="closeAdmAction()">Cancelar</button>
+    </div>
+</div>
+
+<!-- BOTÃO SECRETO DEV -->
+<button class="dev-trigger" id="devTrigger"></button>
+
+<!-- PAINEL DEV -->
+<div id="devPanel" class="dev-panel" style="display:none">
+    <h2>⚠️ MODO DESENVOLVEDOR</h2>
+    <p>Esta ação vai <strong>APAGAR TODOS</strong> os agendamentos permanentemente.</p>
+    <div class="dev-warning"><i class="fas fa-skull-crossbones"></i><br>Isso não pode ser desfeito!<br>Todos os dados serão perdidos.</div>
+    <div class="dev-code"><input type="text" id="devCode" placeholder="000000" maxlength="6" inputmode="numeric"></div>
+    <p style="font-size:.75rem;color:var(--text3)">Digite o código: <strong style="color:var(--red)">999111</strong></p>
+    <div class="dev-actions">
+        <button class="btn-dev-reset" id="btnDevReset" disabled onclick="devReset()"><i class="fas fa-trash-alt"></i> RESETAR TUDO</button>
+        <button class="btn-dev-close" onclick="closeDevPanel()">Cancelar e sair</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
